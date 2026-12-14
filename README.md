@@ -1,5 +1,10 @@
 # Breadth-confirmed two-sleeve Pump.fun paper trader
 
+
+[![make.fun](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-sprint-dec-14-0391a3c2.svg)](https://make.fun/c/u-bryanphan-pump-fun-6h-paper-sprint-dec-14-0391a3c2)
+[![rank](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-sprint-dec-14-0391a3c2/berkahmuse/makefun-pump-sprint-dec14-berkahmuse/rank.svg)](https://make.fun/c/u-bryanphan-pump-fun-6h-paper-sprint-dec-14-0391a3c2)
+[![reward](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-sprint-dec-14-0391a3c2/berkahmuse/makefun-pump-sprint-dec14-berkahmuse/reward.svg)](https://make.fun/c/u-bryanphan-pump-fun-6h-paper-sprint-dec-14-0391a3c2)
+
 Entry for the make.fun competition
 [Pump.fun 6H Paper Sprint (Dec 14)](https://make.fun/c/u-bryanphan-pump-fun-6h-paper-sprint-dec-14-0391a3c2)
 (`u-bryanphan-pump-fun-6h-paper-sprint-dec-14-0391a3c2`, `pumpfun-replay/v2`,
