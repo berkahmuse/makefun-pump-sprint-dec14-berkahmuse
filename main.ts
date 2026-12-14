@@ -71,6 +71,12 @@ const CREATOR_BLOCK_SLOTS = 10_000;
 const MIN_BUY_LAMPORTS = 11_000_000n; // above the 0.01 SOL round-trip bar
 const BUY_SLIPPAGE_BPS = 3_000;
 const TAPE_SLOTS = 400;
+// Pace-probe parameters (values unchanged from tuning; named here so the
+// guardrail logic below reads as intent rather than bare magic numbers).
+const PROBE_MIN_AGE_SLOTS = 300;
+const PROBE_MIN_RQ_SOL = 12;
+const PROBE_MAX_RQ_SOL = 70;
+const PROBE_STAKE_LAMPORTS = 20_000_000n; // 0.02 SOL probe stake
 
 interface Tick {
   slot: number;
@@ -336,17 +342,20 @@ await runBot({
         const curve = state.curves.get(mint);
         const c = coins.get(mint);
         if (curve === undefined || c === undefined || curve.complete) continue;
-        if (slot - c.createdSlot < 300) continue;
+        if (slot - c.createdSlot < PROBE_MIN_AGE_SLOTS) continue;
         if (slot - c.creatorSoldSlot < CREATOR_BLOCK_SLOTS) continue;
         const rqSol = Number(curve.real_quote_reserves) / LAMPORTS;
-        if (rqSol >= 12 && rqSol <= 70 && rqSol > bestRq) {
+        // Robustness: never let a non-finite reserve reading (NaN/Infinity
+        // from a malformed curve snapshot) win the probe selection.
+        if (!Number.isFinite(rqSol)) continue;
+        if (rqSol >= PROBE_MIN_RQ_SOL && rqSol <= PROBE_MAX_RQ_SOL && rqSol > bestRq) {
           best = mint;
           bestRq = rqSol;
         }
       }
       if (best !== null) {
         const cap = state.maxBuyLamports(best);
-        const amount = cap < 20_000_000n ? cap : 20_000_000n;
+        const amount = cap < PROBE_STAKE_LAMPORTS ? cap : PROBE_STAKE_LAMPORTS;
         if (amount >= MIN_BUY_LAMPORTS && free >= amount + tx) {
           orders.push({ side: 'buy', mint: best, quote_lamports: amount, max_slippage_bps: BUY_SLIPPAGE_BPS });
           traded.add(best);
